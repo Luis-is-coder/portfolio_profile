@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<base href="/demos/cosmic/">
+<!-- Live demo for the portfolio: tools/build-demos.mjs -->
+<script src="/demos/_shared/demo-kit.js" data-demo="cosmic" data-title="CosmicWellness" data-repo="https://github.com/Luis-is-coder/A-Node.js-MySQL-backend-system-powering-a-gamified-wellness-platform"></script>
+<script src="/demos/_mocks/cosmic.js"></script>
+
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Planets</title>
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous" />
+
+  <link href="css/style.css" rel="stylesheet" />
+  <link href="css/color.css" rel="stylesheet" />
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <i class="bi bi-rocket-takeoff-fill text-primary fs-3 me-2"></i>
+        <span class="fw-bold fs-4">Cosmic<span class="text-warning">Wellness</span></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <!-- me-auto: margin-right: auto -->
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="planets.html">Planets</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="spaceshipskins.html">SpaceShipSkins</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="challenges.html">Challenges</a>
+          </li>
+        </ul>
+      </div>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <!-- ms-auto: margin-left: auto -->
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a id="profileButton" href="/demos/cosmic/profile.html" class="nav-link">Profile</a>
+          </li>
+          <li class="nav-item">
+            <a id="logoutButton" href="#" class="nav-link">Logout</a>
+          </li>
+          <li class="nav-item">
+            <a id="loginButton" href="/demos/cosmic/login.html" class="nav-link">Login</a>
+          </li>
+          <li>
+            <div class="btn-nav">
+              <a id="registerButton" class="btn text-bg-dark btn-small navbar-btn" href="/demos/cosmic/register.html">Register!</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Section Navigation Bar -->
+  <nav id="sectionNav" class="py-2">
+    <div class="container">
+      <div class="btn-group d-flex justify-content-center flex-wrap" role="group" aria-label="Section navigation">
+        <button type="button" class="btn btn-outline-light section-nav-btn active" data-section="undiscoveredSection">
+          <i class="bi bi-rocket-takeoff"></i>
+          <span class="d-none d-md-inline">Undiscovered</span>
+          <span class="d-inline d-md-none">Locked</span>
+        </button>
+        <button type="button" class="btn btn-outline-light section-nav-btn" data-section="reachedSection">
+          <i class="bi bi-star-fill"></i>
+          <span class="d-none d-md-inline">Reached</span>
+          <span class="d-inline d-md-none">Yours</span>
+        </button>
+        <button type="button" class="btn btn-outline-light section-nav-btn" data-section="createdSection">
+          <i class="bi bi-globe-americas"></i>
+          <span class="d-none d-md-inline">Your Planets</span>
+          <span class="d-inline d-md-none">Created</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+
+  <main class="py-4">
+    <div class="container">
+      <!-- Page Header -->
+      <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold text-white mb-3">
+          <i class="bi bi-globe me-3"></i>Cosmic Exploration
+        </h1>
+        <p class="lead text-light">Explore distant worlds across the galaxy</p>
+      </div>
+
+      <!-- Unreached Planets Section -->
+      <div id="undiscoveredSection" class="mb-5 section-anchor">
+        <h2 class="text-info mb-4">
+          <i class="bi bi-rocket-takeoff me-2"></i>Undiscovered Planets
+        </h2>
+        <div id="unreachedPlanets" class="row g-4">
+          <!-- Unreached planets will be loaded here -->
+        </div>
+        <div id="noUnreachedPlanets" class="text-center text-muted d-none">
+          <p>You've explored all available planets! Amazing work, Commander!</p>
+        </div>
+      </div>
+
+      <!-- Reached Planets Section -->
+      <div id="reachedSection" class="mb-5 section-anchor">
+        <h2 class="text-warning mb-4">
+          <i class="bi bi-star-fill me-2"></i>Planets You've Reached
+        </h2>
+        <div id="reachedPlanets" class="row g-4">
+          <!-- Reached planets will be loaded here -->
+        </div>
+        <div id="noReachedPlanets" class="text-center text-warning d-none">
+          <p>You haven't reached any planets yet. Complete challenges to unlock new worlds!</p>
+        </div>
+      </div>
+
+      <!-- Planets User Created Section -->
+      <div id="createdSection" class="mb-5 section-anchor">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h2 class="text-success mb-0">
+            <i class="bi bi-globe-americas me-2"></i>Planets You've Created
+          </h2>
+          <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#createPlanetModal">
+            <i class="bi bi-plus-circle me-2"></i>Create New Planet
+          </button>
+        </div>
+        <div id="createdPlanets" class="row g-4">
+          <!-- Created planets will be loaded here -->
+        </div>
+        <div id="noCreatedPlanets" class="text-center text-secondary d-none">
+          <p>You haven't created any planets yet. Click the button above to create your first planet!</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Create/Edit Planet Modal -->
+  <div class="modal fade" id="createPlanetModal" tabindex="-1" aria-labelledby="createPlanetModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content bg-dark text-white">
+        <div class="modal-header border-success">
+          <h5 class="modal-title text-success" id="createPlanetModalLabel">
+            <i class="bi bi-stars me-2"></i><span id="modalTitle">Create New Planet</span>
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="createPlanetForm">
+            <input type="hidden" id="planetId">
+            <div class="mb-3">
+              <label for="planetName" class="form-label">Planet Name</label>
+              <input type="text" class="form-control" id="planetName" required>
+              <input type="hidden" id="originalPlanetName">
+            </div>
+            <div class="mb-3">
+              <label for="distanceFromEarth" class="form-label">Distance from Earth (light years)</label>
+              <input type="number" class="form-control" id="distanceFromEarth" min="1" required>
+            </div>
+            <div class="mb-3">
+              <label for="description" class="form-label">Description</label>
+              <textarea class="form-control" id="description" rows="3" required></textarea>
+            </div>
+            <div id="createPlanetError" class="alert alert-danger d-none"></div>
+            <div id="createPlanetSuccess" class="alert alert-success d-none"></div>
+          </form>
+        </div>
+        <div class="modal-footer border-success">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-success" id="submitPlanetBtn">
+            <i class="bi bi-check-circle me-2"></i><span id="submitBtnText">Create Planet</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Planet Confirmation Modal -->
+  <div class="modal fade" id="deletePlanetModal" tabindex="-1" aria-labelledby="deletePlanetModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content bg-dark border-danger">
+        <div class="modal-header bg-danger text-white border-danger">
+          <h5 class="modal-title" id="deletePlanetModalLabel">
+            <i class="bi bi-exclamation-triangle me-2"></i>Delete Planet
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="text-light mb-3">Are you sure you want to delete this planet?</p>
+          <p class="text-warning fw-bold mb-3" id="deletePlanetName"></p>
+          <div class="alert alert-warning mb-0">
+            <i class="bi bi-info-circle me-2"></i>
+            This action cannot be undone.
+          </div>
+          <div id="deletePlanetError" class="alert alert-danger d-none mt-3"></div>
+          <div id="deletePlanetSuccess" class="alert alert-success d-none mt-3"></div>
+        </div>
+        <div class="modal-footer border-danger">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            <i class="bi bi-x-circle me-2"></i>Cancel
+          </button>
+          <button type="button" class="btn btn-danger" id="confirmDeletePlanetBtn">
+            <i class="bi bi-trash me-2"></i>Delete Planet
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="mt-auto py-3 bg-primary text-bg-primary text-center">
+    <p class="m-0 py-0 px-4">
+      This is created by Pyae Phyo Maung (DIT/1B/03). <br>
+      This is for Academic Purposes in the Backend Development Module.
+    </p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz"
+    crossorigin="anonymous"></script>
+
+
+
+  <!-- ADD JAVASCRIPTS BEFORE BODY ENDTAG -->
+  <script src="js/tokenManager.js" type="text/javascript"></script>
+  <script src="js/authHelper.js" type="text/javascript"></script>
+  <script src="js/queryCmds.js" type="text/javascript"></script>
+  <script src="js/getCurrentURL.js" type="text/javascript"></script>
+  <script src="js/userNavbarToggle.js" type="text/javascript"></script>
+  <script src="js/loadPlanets.js" type="text/javascript"></script>
+  <script src="js/createPlanet.js" type="text/javascript"></script>
+  <script src="js/sectionNavigation.js" type="text/javascript"></script>
+</body>
+
+</html>

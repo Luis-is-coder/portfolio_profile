@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/demos/_shared/demo-kit.js" data-demo="internship" data-title="Internship Admin System (Java Swing)" data-repo="https://github.com/Luis-is-coder/InternshipSystem"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Internship Admin System: live demo</title>
+<link rel="stylesheet" href="swing.css">
+</head>
+<body>
+
+<div class="desktop">
+  <p class="caption">
+    Java Swing desktop app, ported to the web. The logic follows <code>InternshipManagement.java</code> and <code>Student.java</code> line by line, and the starting data is the repo's own <code>internships.txt</code>.
+    <label class="sound"><input type="checkbox" id="soundToggle" checked> Sound effects (generated in code, like <code>SoundManager.java</code>)</label>
+  </p>
+
+  <!-- MainMenu.java -->
+  <section class="window menu-window" id="mainMenu" aria-label="Student Internship Management System">
+    <header class="titlebar"><span class="app-icon" aria-hidden="true"></span><span class="title">Student Internship Management System</span><span class="controls"><span>—</span><span>▢</span><button class="close" data-action="quit" aria-label="Close">✕</button></span></header>
+    <div class="content menu-content">
+      <h1>Student Internship Management System</h1>
+      <button class="sbtn wide" id="btnEnquiry">Internship Enquiry System (Member A)</button>
+      <button class="sbtn wide" id="btnAdmin">Internship Admin System (Member B)</button>
+      <button class="sbtn wide" id="btnQuit">Quit</button>
+      <p class="hint">Select an option above</p>
+    </div>
+  </section>
+
+  <!-- AdminFrame.java -->
+  <section class="window admin-window" id="adminFrame" hidden aria-label="Internship Admin System">
+    <header class="titlebar"><span class="app-icon" aria-hidden="true"></span><span class="title">Internship Admin System</span><span class="controls"><span>—</span><span>▢</span><button class="close" id="btnWindowClose" aria-label="Close">✕</button></span></header>
+    <div class="content admin-grid">
+
+      <fieldset class="panel p-search">
+        <legend>Search Students</legend>
+        <div class="row radios">
+          <label><input type="radio" name="searchBy" id="rdoById"> By Student ID</label>
+          <label><input type="radio" name="searchBy" id="rdoByName"> By Name</label>
+        </div>
+        <div class="row">
+          <input class="tf grow" id="txtSearchKeyword" aria-label="Search keyword">
+          <button class="sbtn" id="btnSearch">Search</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="panel p-manage">
+        <legend>Manage Student Records</legend>
+        <div class="form">
+          <label for="txtName">Name :</label><input class="tf" id="txtName" placeholder="e.g. John Tan (letters and spaces only)">
+          <label for="txtStudentID">Student ID :</label><input class="tf" id="txtStudentID" placeholder="e.g. P1234567">
+          <label for="txtCourse">Course :</label><input class="tf" id="txtCourse" placeholder="e.g. DIT/FT/2A/02">
+          <label for="cboCompany">Company :</label><select class="combo" id="cboCompany"></select>
+        </div>
+        <div class="row spread">
+          <button class="sbtn" id="btnDelete">Delete</button>
+          <button class="sbtn" id="btnCreate">Create</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="panel p-ratings">
+        <legend>Performance Ratings</legend>
+        <div class="form narrow">
+          <label for="txtWeeks">Weeks :</label><input class="tf short" id="txtWeeks" inputmode="numeric">
+          <label for="txtMarks">Marks :</label><input class="tf short" id="txtMarks" inputmode="numeric">
+        </div>
+        <div class="row center"><button class="sbtn" id="btnAddRating">Add Rating</button></div>
+      </fieldset>
+
+      <fieldset class="panel p-details">
+        <legend>Internship Details</legend>
+        <div class="form">
+          <label for="txtRole">Role :</label><input class="tf" id="txtRole">
+          <label for="txtAllowance">Allowance :</label><input class="tf" id="txtAllowance">
+        </div>
+      </fieldset>
+
+      <fieldset class="panel p-history">
+        <legend>Rating History</legend>
+        <div class="table-wrap short-table">
+          <table class="jtable" id="tblRatingHistory">
+            <thead><tr><th data-col="0" data-type="int">Weeks</th><th data-col="1" data-type="int">Marks</th><th data-col="2" data-type="str">Date</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="status center" id="lblAverageMarks">Average Marks :</p>
+      </fieldset>
+
+      <fieldset class="panel p-results">
+        <legend>Search Results</legend>
+        <p class="status" id="lblSearchStatus">Enter a Student ID or Name and click 'Search'</p>
+        <div class="table-wrap">
+          <table class="jtable selectable" id="tblSearchResults">
+            <thead><tr><th>Student ID</th><th>Name</th><th>Course</th><th>Company</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </fieldset>
+
+      <div class="p-actions">
+        <button class="sbtn big" id="btnNew">New</button>
+        <button class="sbtn big" id="btnExitSave1">Exit &amp; Save</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shown after System.exit(0) -->
+  <section class="exited" id="exited" hidden>
+    <p>The application has exited.</p>
+    <button class="sbtn" id="btnRelaunch">Run MainMenu again</button>
+  </section>
+</div>
+
+<!-- JOptionPane -->
+<div class="modal-backdrop" id="dialog" hidden>
+  <div class="window dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+    <header class="titlebar"><span class="title" id="dlgTitle">Message</span></header>
+    <div class="content dialog-body">
+      <span class="dlg-icon" id="dlgIcon" aria-hidden="true"></span>
+      <p id="dlgText"></p>
+    </div>
+    <div class="dialog-buttons" id="dlgButtons"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
