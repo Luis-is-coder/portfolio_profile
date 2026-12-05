@@ -561,3 +561,24 @@ footer.wrap { padding-top: 48px; padding-bottom: 56px; }
 @media (max-width: 600px) {
   section.wrap { padding-top: 56px; padding-bottom: 56px; }
 }
+
+/* Resume PDF: the real PDF in a frame on large screens. Phone browsers can't show a PDF
+   inside a page, so they get an image of page 1 that opens the PDF. */
+.resume-pdf {
+  border: 1px solid var(--line, #e3e1da);
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 18px 45px rgba(0,0,0,0.08);
+}
+.resume-pdf .pdf-frame { display: block; width: 100%; height: min(1180px, 85vh); border: 0; }
+.resume-pdf .pdf-preview { display: none; }
+.resume-pdf .pdf-preview img { display: block; width: 100%; height: auto; }
+.resume-pdf-hint { margin-top: 14px; font-size: 0.9rem; color: var(--muted, #6b6b66); }
+@media (max-width: 800px) {
+  .resume-pdf .pdf-frame { display: none; }
+  .resume-pdf .pdf-preview { display: block; }
+}
+@media print {
+  .resume-pdf-section, .hero-actions { display: none; }
+}

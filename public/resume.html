@@ -28,7 +28,7 @@
   <div class="wrap">
     <p class="eyebrow reveal d1">Resume</p>
     <h1 class="reveal d2">Pyae Phyo Maung</h1>
-    <p class="lede reveal d3">Aspiring software engineer skilled in Java, JavaScript, Node.js and SQL, passionate about secure systems, problem-solving and real-world software development.</p>
+    <p class="lede reveal d3">Aspiring software engineer skilled in Java, JavaScript, Node.js and SQL, with hands-on experience building full-stack web applications and database-driven systems. Passionate about secure software design, problem-solving, and writing reliable, maintainable code.</p>
     <div class="contact-line reveal d4">
       <a href="mailto:pyaephyomaung.luis@gmail.com">pyaephyomaung.luis@gmail.com</a>
       <a href="https://www.linkedin.com/in/pyaephyo-dev" target="_blank" rel="noopener">linkedin.com/in/pyaephyo-dev</a>
@@ -36,12 +36,24 @@
       <span>Singapore</span>
     </div>
     <div class="hero-actions reveal d4" style="margin-top: 26px;">
-      <button class="button secondary" type="button" onclick="window.print()" style="border: 0; font: inherit; font-weight: 600; cursor: pointer;">Print or save as PDF</button>
+      <a class="button primary" href="files/Pyae-Phyo-Maung-Resume.pdf" download>Download resume (PDF)</a>
+      <a class="button secondary" href="files/Pyae-Phyo-Maung-Resume.pdf" target="_blank" rel="noopener">Open in new tab ↗</a>
     </div>
   </div>
 </header>
 
 <main>
+  <section class="wrap resume-pdf-section">
+    <p class="label"><span>PDF</span>My resume</p>
+    <div class="resume-pdf">
+      <iframe class="pdf-frame" src="files/Pyae-Phyo-Maung-Resume.pdf#navpanes=0&view=FitH" title="Pyae Phyo Maung's resume (PDF)" loading="lazy"></iframe>
+      <a class="pdf-preview" href="files/Pyae-Phyo-Maung-Resume.pdf" target="_blank" rel="noopener" aria-label="Open the resume PDF">
+        <img src="files/resume-preview.jpg" width="1240" height="1754" alt="Page 1 of Pyae Phyo Maung's resume" loading="lazy">
+      </a>
+    </div>
+    <p class="resume-pdf-hint">Can't see it? <a href="files/Pyae-Phyo-Maung-Resume.pdf" target="_blank" rel="noopener">Open the PDF</a> or <a href="files/Pyae-Phyo-Maung-Resume.pdf" download>download it</a>. The same content is below as text.</p>
+  </section>
+
   <section class="wrap">
     <div class="resume-section">
       <p class="label"><span>01</span>Education</p>
@@ -52,58 +64,94 @@
         </div>
         <p class="item-meta">Singapore Polytechnic</p>
         <div class="item-desc">
-          <p>Current GPA: <b>3.66 / 4.00</b></p>
-          <p>SPOT programme · Advanced Mathematics elective</p>
+          <p>GPA: <b>3.66 / 4.00</b></p>
+          <p>Selected for the Singapore Polytechnic Outstanding Talent (SPOT) Programme and the Advanced Mathematics Elective.</p>
         </div>
       </div>
     </div>
 
     <div class="resume-section">
-      <p class="label"><span>02</span>Projects</p>
+      <p class="label"><span>02</span>Technical skills</p>
+      <div class="item-desc">
+        <p><b>Languages:</b> Java, JavaScript (ES6+), SQL, HTML5, CSS3</p>
+        <p><b>Frameworks and libraries:</b> Node.js, Express.js, Prisma ORM, Java Swing, Bootstrap</p>
+        <p><b>Databases and tools:</b> PostgreSQL, MySQL, Git, VS Code, Eclipse, Microsoft Excel</p>
+        <p><b>Security:</b> JWT authentication, bcrypt password hashing, parameterized SQL queries, input validation</p>
+        <p style="margin-top: 12px;"><a href="skills.html">See where I've used each skill →</a></p>
+      </div>
+    </div>
+
+    <div class="resume-section">
+      <p class="label"><span>03</span>Technical projects</p>
       <div class="resume-item">
         <div class="item-header">
           <span class="item-title"><a href="projects.html#internship">InternshipAdminSystem</a></span>
           <span class="item-date">2026</span>
         </div>
-        <p class="item-meta">Java · Swing</p>
-        <p class="item-desc">A desktop app for student internship records, placements and performance ratings, with validation and file-based saving.</p>
+        <p class="item-meta">Java · Java Swing · File serialization</p>
+        <ul class="item-desc">
+          <li>Built a desktop admin app to manage internship records, role assignments and weekly ratings, with search by ID or name.</li>
+          <li>Loaded records from text files and exported serialized data on exit for sharing with a companion Enquiry System.</li>
+        </ul>
       </div>
       <div class="resume-item">
         <div class="item-header">
           <span class="item-title"><a href="projects.html#restaurant">Restaurant Ordering System</a></span>
           <span class="item-date">2026</span>
         </div>
-        <p class="item-meta">Node.js · Express · PostgreSQL · Prisma · Stored procedures</p>
-        <p class="item-desc">Customer ordering with a cart, discounts and delivery tiers, plus an admin dashboard. Orders are placed by a transactional stored procedure. <a href="https://youtu.be/4UV-wj3W3ow" target="_blank" rel="noopener">Demo video ↗</a></p>
+        <p class="item-meta">Node.js · Express.js · PostgreSQL · Prisma</p>
+        <ul class="item-desc">
+          <li>Engineered a full-stack ordering platform with menu browsing, cart, automated discount and delivery fees, and an admin dashboard.</li>
+          <li>Implemented core order workflows and transactional business logic using PostgreSQL stored procedures and functions. <a href="https://youtu.be/4UV-wj3W3ow" target="_blank" rel="noopener">Demo video ↗</a></li>
+        </ul>
       </div>
       <div class="resume-item">
         <div class="item-header">
           <span class="item-title"><a href="projects.html#cosmic">CosmicWellness</a></span>
           <span class="item-date">2025</span>
         </div>
-        <p class="item-meta">HTML · JavaScript · Node.js · MySQL</p>
-        <p class="item-desc">A gamified wellness platform with a JWT-secured REST API. Completing challenges earns points that unlock planets and spaceship skins.</p>
+        <p class="item-meta">Node.js · Express.js · MySQL · JWT · bcrypt</p>
+        <ul class="item-desc">
+          <li>Built a gamified wellness web app where users complete and create challenges, earn points, unlock planets and spaceship skins, and compete on a leaderboard.</li>
+          <li>Secured the app with bcrypt password hashing, JWT authentication on protected routes, password strength rules and creator-only edit/delete checks; used parameterized SQL queries throughout to prevent SQL injection.</li>
+          <li>Designed a 9-table MySQL schema and built 30+ REST endpoints across 5 resources, using JOIN queries to update points, unlocks and progression in one challenge-completion flow.</li>
+        </ul>
       </div>
       <div class="resume-item">
         <div class="item-header">
           <span class="item-title"><a href="projects.html#retail">Retail Transaction System</a></span>
           <span class="item-date">2025</span>
         </div>
-        <p class="item-meta">Node.js · CSV · REST APIs</p>
-        <p class="item-desc">An Express API over a 100,000-record CSV that groups transactions by payment method and category, with a Web Components frontend.</p>
+        <p class="item-meta">Node.js · Express.js · CSV processing</p>
+        <ul class="item-desc">
+          <li>Built a backend service that parses CSV sales data and exposes REST endpoints for multi-criteria transaction filtering.</li>
+        </ul>
       </div>
       <div class="resume-item">
         <div class="item-header">
           <span class="item-title"><a href="projects.html#cybervault">CyberVault</a></span>
           <span class="item-date">2025</span>
         </div>
-        <p class="item-meta">HTML · CSS · JavaScript · Bootstrap</p>
-        <p class="item-desc">A responsive landing site for a cybersecurity company, with an interactive, validated query form.</p>
+        <p class="item-meta">HTML5 · CSS3 · JavaScript · Bootstrap</p>
+        <ul class="item-desc">
+          <li>Built a responsive cybersecurity awareness site with interactive phishing lessons and client-side validated forms.</li>
+        </ul>
       </div>
     </div>
 
     <div class="resume-section">
-      <p class="label"><span>03</span>Work experience</p>
+      <p class="label"><span>04</span>Work experience</p>
+      <div class="resume-item">
+        <div class="item-header">
+          <span class="item-title">Buffet Runner (part-time)</span>
+          <span class="item-date">2025 – present</span>
+        </div>
+        <p class="item-meta">Carlton Hotel Singapore · Café Mosaic</p>
+        <ul class="item-desc">
+          <li>Keep buffet stations stocked and presented during peak hours in a high-volume hotel restaurant, coordinating with the kitchen to restock quickly.</li>
+          <li>Work with front-of-house staff to keep service smooth and respond to guest requests.</li>
+        </ul>
+      </div>
       <div class="resume-item">
         <div class="item-header">
           <span class="item-title">Assistant Teacher</span>
@@ -111,34 +159,23 @@
         </div>
         <p class="item-meta">Teacher Su International School · Yangon, Myanmar</p>
         <ul class="item-desc">
-          <li>Built digital learning games on Kahoot, Wordwall, Quizizz, Gimkit and Educaplay.</li>
-          <li>Wrote three progress reports each month on students' learning.</li>
-          <li>Designed student certificates in Canva.</li>
-          <li>Kept Excel fee records for three classes of 30+ students each.</li>
-          <li>Managed groups of up to 15 students.</li>
+          <li>Managed fee records and attendance for 3 classes (30+ students) in Microsoft Excel, keeping financial records accurate.</li>
+          <li>Wrote monthly progress reports for 3 classes, built interactive learning activities (Kahoot, Quizizz, WordWall), and supervised groups of up to 15 students.</li>
         </ul>
       </div>
     </div>
 
     <div class="resume-section">
-      <p class="label"><span>04</span>Activities</p>
+      <p class="label"><span>05</span>Leadership and activities</p>
       <div class="resume-item">
         <div class="item-header">
-          <span class="item-title">SPOT programme</span>
+          <span class="item-title">Student Member, SP Outstanding Talent (SPOT) Programme</span>
           <span class="item-date">May 2026 – present</span>
         </div>
         <p class="item-meta">Singapore Polytechnic</p>
-        <p class="item-desc">Workshops, group projects and community activities.</p>
-      </div>
-    </div>
-
-    <div class="resume-section">
-      <p class="label"><span>05</span>Skills</p>
-      <div class="item-desc">
-        <p><b>Languages:</b> Java, JavaScript, SQL, HTML, CSS</p>
-        <p><b>Backend and data:</b> Node.js, Express, REST APIs, PostgreSQL, MySQL, Prisma</p>
-        <p><b>Tools:</b> Git and GitHub, Excel, Canva</p>
-        <p style="margin-top: 12px;"><a href="skills.html">See where I've used each skill →</a></p>
+        <ul class="item-desc">
+          <li>Collaborate with peers on leadership workshops, interdisciplinary group projects and community impact initiatives.</li>
+        </ul>
       </div>
     </div>
   </section>
