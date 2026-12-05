@@ -188,7 +188,9 @@
         .home:hover { background: #2c362a; color: #fff; }
         .guide { position: absolute; left: 0; bottom: calc(100% + 10px); width: min(340px, calc(100vw - 32px));
                  background: #fff; border: 1px solid #e3e1da; border-radius: 16px; padding: 16px 18px 14px;
-                 box-shadow: 0 18px 40px rgba(0,0,0,0.18); box-sizing: border-box; }
+                 box-shadow: 0 18px 40px rgba(0,0,0,0.18); box-sizing: border-box;
+                 max-height: calc(100vh - 96px); overflow-y: auto; overscroll-behavior: contain; }
+        .toggle.hint { background: #3d4a3a; color: #fbfaf7; }
         .guide[hidden] { display: none; }
         .guide h4 { all: unset; display: block; font-weight: 700; font-size: 14px; margin-bottom: 8px; color: #1a1a1a; }
         .guide p, .guide li { font-weight: 400; font-size: 13px; line-height: 1.5; color: #38383a; }
@@ -197,6 +199,9 @@
         .guide .note { margin-top: 10px; font-size: 12px; color: #6b6b66; }
         .x { position: absolute; top: 8px; right: 8px; padding: 2px 8px; font-size: 16px; color: #6b6b66; }
         @media (max-width: 560px) { .tag .name { display: none; } .wrap { left: 10px; bottom: 10px; } }
+        /* On phones the host becomes a spacer at the end of the page, so the fixed bar
+           never sits on top of the page's last buttons. */
+        @media (max-width: 700px) { :host { display: block; height: 76px; } }
         @media print { .wrap { display: none; } }
       </style>
       <div class="wrap">
@@ -222,15 +227,20 @@
       if (toggle) toggle.setAttribute('aria-expanded', String(open));
       if (!open) sessionStorage.setItem('demo:' + cfg.slug + ':guideSeen', '1');
     };
-    if (toggle) toggle.addEventListener('click', () => setGuide(guide.hidden));
+    if (toggle) toggle.addEventListener('click', () => { toggle.classList.remove('hint'); setGuide(guide.hidden); });
     shadow.querySelector('.x').addEventListener('click', () => setGuide(false));
     const resetBtn = shadow.querySelector('.reset');
     if (resetBtn) resetBtn.addEventListener('click', () => {
       if (confirm('Reset this demo? All data you created will be cleared and the original sample data restored.')) reset();
     });
-    // Open the guide automatically on the first page of a visit only.
+    // On the first page of a visit, open the guide. On small screens it would cover the
+    // page, so the Guide button is highlighted instead.
     const seenKey = 'demo:' + cfg.slug + ':guideSeen';
-    if (guideHtml && !sessionStorage.getItem(seenKey)) { setGuide(true); sessionStorage.setItem(seenKey, '1'); }
+    if (guideHtml && !sessionStorage.getItem(seenKey)) {
+      sessionStorage.setItem(seenKey, '1');
+      if (window.matchMedia('(min-width: 701px) and (min-height: 600px)').matches) setGuide(true);
+      else if (toggle) toggle.classList.add('hint');
+    }
   }
 
   /* ---------------- public API ---------------- */

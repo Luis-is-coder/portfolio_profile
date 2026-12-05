@@ -502,6 +502,12 @@
   else if (/^\/(dashboard)(\/|$)/.test(page)) { if (!s) go('/login'); else if (s.userRole !== 'ADMIN') go('/member/products'); }
   else if (/^\/(member|cart|checkout)(\/|$)/.test(page)) { if (!s) go('/login'); }
 
+  // Phones: the dashboard's availability table isn't inside .table-responsive like the
+  // project's other tables, so let it scroll sideways instead of widening the page.
+  const mobileCss = document.createElement('style');
+  mobileCss.textContent = '@media (max-width: 700px) { table:has(#product-availability-tbody) { display: block; overflow-x: auto; white-space: nowrap; } }';
+  document.head.appendChild(mobileCss);
+
   K.resetTo(B + '/login');
   K.guide(`
     <p>This is the project's real frontend. A small in-browser server stands in for the Node.js + PostgreSQL backend, using the same rules as the repo's routes, Prisma models and stored procedures.</p>
