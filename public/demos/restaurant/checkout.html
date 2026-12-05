@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Live demo for the portfolio: tools/build-demos.mjs -->
+<script src="/demos/_shared/demo-kit.js" data-demo="restaurant" data-title="Restaurant Ordering System" data-repo="https://github.com/Luis-is-coder/restaurant_ordering_system"></script>
+<script src="/demos/_mocks/restaurant.js"></script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/demos/restaurant/css/style.css">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark member-nav sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="/demos/restaurant/member/products">&#127869; Restaurant Ordering</a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#memberNav" aria-controls="memberNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="memberNav">
+        <ul class="navbar-nav mx-auto gap-1">
+          <li class="nav-item"><a href="/demos/restaurant/member/products"    class="nav-link member-nav-link">Menu</a></li>
+          <li class="nav-item"><a href="/demos/restaurant/member/my-orders"   class="nav-link member-nav-link">My Orders</a></li>
+          <li class="nav-item"><a href="/demos/restaurant/member/my-feedback" class="nav-link member-nav-link">My Reviews</a></li>
+          <li class="nav-item"><a href="/demos/restaurant/cart/retrieve/all"  class="nav-link member-nav-link active-page">Cart</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-3">
+          <span class="member-nav-user" id="nav-welcome">Welcome</span>
+          <a href="/demos/restaurant/logout" class="btn btn-danger btn-sm px-3 fw-semibold">Logout</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container mt-4" style="max-width: 720px;">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h4 class="mb-0">Checkout</h4>
+      <a href="/demos/restaurant/cart/retrieve/all" class="btn btn-outline-secondary btn-sm">&larr; Back to Cart</a>
+    </div>
+
+    <div id="page-msg"></div>
+    <div id="order-result-msg"></div>
+
+    <div id="checkout-content" class="d-none">
+      <div class="card shadow-sm">
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table table-striped align-middle mb-0">
+              <thead class="table-dark">
+                <tr>
+                  <th>Product</th>
+                  <th class="text-center">Quantity</th>
+                  <th class="text-end">Subtotal</th>
+                  <th>Discount</th>
+                  <th class="text-end">After Discount</th>
+                </tr>
+              </thead>
+              <tbody id="checkout-rows"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card cart-summary-bar mt-3">
+        <div class="checkout-totals">
+          <div class="d-flex justify-content-between py-1">
+            <span class="text-muted">Original Subtotal</span>
+            <span id="sum-original">$0.00</span>
+          </div>
+          <div class="d-flex justify-content-between py-1" id="row-product-discount">
+            <span class="text-muted">Product Discounts</span>
+            <span id="sum-product-discount" class="text-success">-$0.00</span>
+          </div>
+          <div class="d-flex justify-content-between py-1 d-none" id="row-cart-discount">
+            <span class="text-muted" id="cart-discount-label">Cart Discount</span>
+            <span id="sum-cart-discount" class="text-success">-$0.00</span>
+          </div>
+          <div class="d-flex justify-content-between py-1">
+            <span class="text-muted" id="delivery-label">Delivery Fee</span>
+            <span id="sum-delivery">$0.00</span>
+          </div>
+          <hr class="my-2">
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="fw-semibold">Grand Total</span>
+            <span id="sum-grand-total" class="cart-summary-value" style="font-size: 1.4rem;">$0.00</span>
+          </div>
+
+          <div class="mt-3">
+            <label for="delivery-address-input" class="form-label fw-semibold mb-1">Delivery Address</label>
+            <input type="text" class="form-control" id="delivery-address-input" placeholder="Enter your delivery address">
+          </div>
+
+          <button type="button" class="btn btn-success btn-lg w-100 mt-3 cart-checkout-btn" id="place-order-btn" onclick="placeOrder()">
+            Place Order
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', init);
+
+    async function init() {
+      const meRes  = await fetch('/demos/restaurant/member/me');
+      const meData = await meRes.json();
+      if (meData.success) {
+        document.getElementById('nav-welcome').textContent = `Welcome, ${meData.user.userName}`;
+      }
+      await loadCheckout();
+    }
+
+    async function loadCheckout() {
+      const msgEl     = document.getElementById('page-msg');
+      const contentEl = document.getElementById('checkout-content');
+      msgEl.innerHTML = '';
+
+      try {
+        const res  = await fetch('/demos/restaurant/checkout/summary');
+        const data = await res.json();
+
+        if (!data.success) {
+          contentEl.classList.add('d-none');
+          msgEl.innerHTML = `<div class="alert alert-info">${escHtml(data.message)} <a href="/demos/restaurant/cart/create" class="alert-link">Add an item</a> to get started.</div>`;
+          return;
+        }
+
+        contentEl.classList.remove('d-none');
+        renderCheckout(data.summary);
+      } catch (err) {
+        contentEl.classList.add('d-none');
+        msgEl.innerHTML = '<div class="alert alert-danger">Failed to load checkout summary.</div>';
+      }
+    }
+
+    function renderCheckout(summary) {
+      const rows = document.getElementById('checkout-rows');
+      rows.innerHTML = summary.items.map(item => `
+        <tr>
+          <td>${escHtml(item.productName)}</td>
+          <td class="text-center">${item.quantity}</td>
+          <td class="text-end">$${item.subtotalPrice.toFixed(2)}</td>
+          <td>
+            ${item.appliedDiscount
+              ? `<span class="badge bg-success">${escHtml(item.appliedDiscount.description)}</span>`
+              : '<span class="text-muted">&mdash;</span>'}
+          </td>
+          <td class="text-end">$${item.discountedSubtotal.toFixed(2)}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('sum-original').textContent = `$${summary.originalSubtotal.toFixed(2)}`;
+
+      const productDiscountRow = document.getElementById('row-product-discount');
+      if (summary.productDiscountTotal > 0) {
+        productDiscountRow.classList.remove('d-none');
+        document.getElementById('sum-product-discount').textContent = `-$${summary.productDiscountTotal.toFixed(2)}`;
+      } else {
+        productDiscountRow.classList.add('d-none');
+      }
+
+      const cartDiscountRow = document.getElementById('row-cart-discount');
+      if (summary.cartValueDiscount) {
+        cartDiscountRow.classList.remove('d-none');
+        document.getElementById('cart-discount-label').textContent = summary.cartValueDiscount.description;
+        document.getElementById('sum-cart-discount').textContent = `-$${summary.cartValueDiscount.amount.toFixed(2)}`;
+      } else {
+        cartDiscountRow.classList.add('d-none');
+      }
+
+      document.getElementById('delivery-label').textContent = summary.deliveryTierDescription
+        ? `Delivery Fee (${summary.deliveryTierDescription})`
+        : 'Delivery Fee';
+      document.getElementById('sum-delivery').textContent = summary.deliveryFee > 0
+        ? `$${summary.deliveryFee.toFixed(2)}`
+        : 'Free';
+
+      document.getElementById('sum-grand-total').textContent = `$${summary.grandTotal.toFixed(2)}`;
+    }
+
+    function escHtml(str) {
+      if (!str) return '';
+      return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    async function placeOrder() {
+      const btn         = document.getElementById('place-order-btn');
+      const resultEl    = document.getElementById('order-result-msg');
+      const addressInput = document.getElementById('delivery-address-input');
+      const deliveryAddress = addressInput.value.trim();
+      resultEl.innerHTML = '';
+
+      if (!deliveryAddress) {
+        resultEl.innerHTML = '<div class="alert alert-danger">Please enter a delivery address.</div>';
+        addressInput.focus();
+        return;
+      }
+
+      btn.disabled = true;
+
+      try {
+        const res  = await fetch('/demos/restaurant/checkout/place-order', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ delivery_address: deliveryAddress })
+        });
+        const data = await res.json();
+
+        if (!data.success) {
+          resultEl.innerHTML = `<div class="alert alert-danger">${escHtml(data.message)}</div>`;
+          btn.disabled = false;
+          return;
+        }
+
+        const { orderedCount, unavailableCount } = data.result;
+
+        if (orderedCount > 0 && unavailableCount === 0) {
+          resultEl.innerHTML = `<div class="alert alert-success">Order placed! ${orderedCount} item(s) ordered. <a href="/demos/restaurant/member/my-orders" class="alert-link">View My Orders</a></div>`;
+        } else if (orderedCount > 0 && unavailableCount > 0) {
+          resultEl.innerHTML = `<div class="alert alert-warning">${orderedCount} item(s) ordered. ${unavailableCount} item(s) became unavailable and remain in your cart. <a href="/demos/restaurant/member/my-orders" class="alert-link">View My Orders</a></div>`;
+        } else if (unavailableCount > 0) {
+          resultEl.innerHTML = '<div class="alert alert-danger">Sorry, all items in your cart are currently unavailable. They remain in your cart.</div>';
+        } else {
+          resultEl.innerHTML = '<div class="alert alert-info">Your cart is empty.</div>';
+        }
+
+        await loadCheckout();
+      } catch (err) {
+        resultEl.innerHTML = '<div class="alert alert-danger">Failed to place order.</div>';
+        btn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>

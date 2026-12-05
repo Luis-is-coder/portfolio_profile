@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Projects — Pyae Phyo Maung</title>
+<meta name="description" content="Five projects by Pyae Phyo Maung that you can try live: a restaurant ordering system, a gamified wellness platform, a Java Swing admin system and more.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -11,57 +12,167 @@
 </head>
 <body>
 
-<header class="hero">
+<header class="topnav">
+  <div class="wrap">
+    <a class="brand" href="/">Pyae Phyo Maung</a>
+    <nav aria-label="Main">
+      <a href="/">Home</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="resume.html">Resume</a>
+      <a href="skills.html">Skills</a>
+    </nav>
+  </div>
+</header>
+
+<header class="hero compact">
   <div class="wrap">
     <p class="eyebrow reveal d1">Projects</p>
-    <h1 class="reveal d2">Work I shipped<br>and lessons I learned.</h1>
-    <p class="lede reveal d3">A selection of real work and practice projects that showcase my technical skills, creativity, and drive to build useful software.</p>
-    <div class="hero-actions reveal d4">
-      <a class="button primary" href="index.html">Back home</a>
-      <a class="button secondary" href="skills.html">View skills</a>
-    </div>
+    <h1 class="reveal d2">Try them, <br>don't just read about them.</h1>
+    <p class="lede reveal d3">Every project below runs in your browser. Open the live demo to use the project's real frontend, with sample data and accounts ready to go.</p>
   </div>
 </header>
 
 <main>
   <section class="wrap">
     <p class="label"><span>01</span>Projects</p>
-    <div class="cards">
-      <div class="card">
-        <span class="num">01</span>
-        <div>
-          <h3>Portfolio site redesign</h3>
-          <p>Built a clean, responsive landing page with accessible UI interactions and smooth visual polish.</p>
+    <div class="projects">
+      <article class="project" id="restaurant">
+        <a class="shot" href="/demos/restaurant/login" aria-label="Open the Restaurant Ordering System live demo">
+          <img src="img/projects/restaurant.jpg" alt="The customer menu of the Restaurant Ordering System, with product cards, ratings and add-to-cart buttons" width="1280" height="800" loading="eager">
+        </a>
+        <div class="body">
+          <p class="meta">2026 · Full-stack web app</p>
+          <h3>Restaurant Ordering System</h3>
+          <p>A restaurant ordering system for customers and staff. Customers browse the menu, fill a cart and check out. Admins run orders and the menu from a dashboard.</p>
+          <ul>
+            <li>Orders are placed by a <b>PostgreSQL stored procedure</b> inside a transaction. Items that became unavailable are skipped and stay in the cart.</li>
+            <li>At checkout, quantity discounts, a cart-value discount and tiered delivery fees are calculated on the server.</li>
+            <li>Cart and product data go through the <b>Prisma</b> ORM. Passwords are hashed with bcrypt.</li>
+            <li>Customers can only review products from a completed order. Admins can reply to reviews.</li>
+            <li>The admin dashboard filters orders by date range and category, sorts them by date or amount, and updates order status and product availability.</li>
+          </ul>
+          <div class="tags"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">PostgreSQL</span><span class="tag">Stored procedures</span><span class="tag">Prisma</span><span class="tag">Bootstrap</span></div>
+          <p class="try">Customer: <code>teddy@example.com</code> / <code>Password123</code> &nbsp;·&nbsp; Admin: <code>sally@example.com</code> / <code>Password123</code></p>
+          <div class="actions">
+            <a class="button primary" href="/demos/restaurant/login">Try live demo →</a>
+            <a class="button secondary" href="https://github.com/Luis-is-coder/restaurant_ordering_system" target="_blank" rel="noopener">Source code ↗</a>
+            <a class="button secondary" href="https://youtu.be/4UV-wj3W3ow" target="_blank" rel="noopener">Watch video ↗</a>
+          </div>
         </div>
-      </div>
-      <div class="card">
-        <span class="num">02</span>
-        <div>
-          <h3>Task manager app</h3>
-          <p>Created a lightweight productivity tool with state management, custom filters, and browser-based persistence.</p>
+      </article>
+      <article class="project" id="cosmic">
+        <a class="shot" href="/demos/cosmic/" aria-label="Open the CosmicWellness live demo">
+          <img src="img/projects/cosmic.jpg" alt="The CosmicWellness home page: a space-themed hero with planets and a Begin Journey button" width="1280" height="800" loading="lazy">
+        </a>
+        <div class="body">
+          <p class="meta">2025 · Full-stack web app</p>
+          <h3>CosmicWellness</h3>
+          <p>A gamified wellness platform. Users complete wellness challenges to earn points. The points unlock planets to travel to and spaceship skins to fly.</p>
+          <ul>
+            <li>A <b>REST API in Node.js and Express</b> on MySQL, with JWT authentication and bcrypt password hashing.</li>
+            <li>Completing a challenge runs one pipeline: record the completion, award points, then unlock any planets and skins the new total reaches.</li>
+            <li>Users create, edit and delete their own challenges. A leaderboard ranks the top explorers.</li>
+            <li>The frontend is HTML, Bootstrap and JavaScript, with a profile dashboard that tracks progress to the next level.</li>
+          </ul>
+          <div class="tags"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">MySQL</span><span class="tag">JWT</span><span class="tag">bcrypt</span><span class="tag">Bootstrap</span></div>
+          <p class="try">Log in as <code>demo_explorer</code> / <code>Cosmic123!</code>, or register your own explorer.</p>
+          <div class="actions">
+            <a class="button primary" href="/demos/cosmic/">Try live demo →</a>
+            <a class="button secondary" href="https://github.com/Luis-is-coder/A-Node.js-MySQL-backend-system-powering-a-gamified-wellness-platform" target="_blank" rel="noopener">Source code ↗</a>
+          </div>
         </div>
-      </div>
-      <div class="card">
-        <span class="num">03</span>
-        <div>
-          <h3>Java API mini project</h3>
-          <p>Designed backend endpoints for a student dashboard using clean Java architecture and RESTful principles.</p>
+      </article>
+      <article class="project" id="internship">
+        <a class="shot" href="/demos/internship/" aria-label="Open the Internship Admin System live demo">
+          <img src="img/projects/internship.jpg" alt="The Internship Admin System window: student search, records, internship details and a rating history table" width="1280" height="800" loading="lazy">
+        </a>
+        <div class="body">
+          <p class="meta">2026 · Java desktop app · team project</p>
+          <h3>Internship Admin System</h3>
+          <p>A Java Swing app for managing students on internship. It is a team project. I built the admin system: student records, internship placements and performance ratings.</p>
+          <ul>
+            <li>Search students by ID or name, then create, update and delete records with input validation.</li>
+            <li>Record weekly performance ratings. The app shows the rating history and the average mark.</li>
+            <li>Starting data comes from a text file. Saving uses Java serialization.</li>
+            <li>Object-oriented design: the <code>Company</code>, <code>Student</code> and <code>InternshipManagement</code> classes, plus a sound manager for feedback.</li>
+          </ul>
+          <div class="tags"><span class="tag">Java</span><span class="tag">Swing</span><span class="tag">OOP</span><span class="tag">File I/O</span><span class="tag">NetBeans</span></div>
+          <p class="try">This is a desktop app, so the window and logic are rebuilt in HTML and JavaScript to run in the browser, using the same validation rules and data.</p>
+          <div class="actions">
+            <a class="button primary" href="/demos/internship/">Try live demo →</a>
+            <a class="button secondary" href="https://github.com/Luis-is-coder/InternshipSystem" target="_blank" rel="noopener">Source code ↗</a>
+          </div>
         </div>
-      </div>
-      <div class="card">
-        <span class="num">04</span>
-        <div>
-          <h3>Interactive data demo</h3>
-          <p>Visualized dynamic content with animations, responsive layouts, and a polished presentation layer.</p>
+      </article>
+      <article class="project" id="retail">
+        <a class="shot" href="/demos/retail/" aria-label="Open the Retail Transaction System live demo">
+          <img src="img/projects/retail.jpg" alt="Retail Transaction System showing the top five credit card transactions in a table, with a summary" width="1280" height="800" loading="lazy">
+        </a>
+        <div class="body">
+          <p class="meta">2025 · Web app · REST API</p>
+          <h3>Retail Transaction System</h3>
+          <p>A small data service over a 100,000-record retail CSV. An Express API groups the transactions by payment method and product category. A Web Components frontend shows the top results.</p>
+          <ul>
+            <li>The server reads and parses the CSV once at start-up, then serves grouped results through REST endpoints.</li>
+            <li>Payment-method and category routes use URL-friendly slugs.</li>
+            <li>The frontend uses <b>native Web Components</b> and ES modules, with card and table views and a summary.</li>
+          </ul>
+          <div class="tags"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">CSV</span><span class="tag">REST API</span><span class="tag">Web Components</span></div>
+          <p class="try">Open <b>Payment Filter</b> and choose a payment method to see its top five transactions by value.</p>
+          <div class="actions">
+            <a class="button primary" href="/demos/retail/">Try live demo →</a>
+            <a class="button secondary" href="https://github.com/Luis-is-coder/Retail_Transaction_System" target="_blank" rel="noopener">Source code ↗</a>
+          </div>
         </div>
-      </div>
+      </article>
+      <article class="project" id="cybervault">
+        <a class="shot" href="/demos/cybervault/html_files/" aria-label="Open the CyberVault live demo">
+          <img src="img/projects/cybervault.jpg" alt="The CyberVault landing page with a testimonial carousel" width="1280" height="800" loading="lazy">
+        </a>
+        <div class="body">
+          <p class="meta">2025 · Front-end website</p>
+          <h3>CyberVault</h3>
+          <p>A three-page landing site for a fictional cybersecurity company, built responsive with Bootstrap.</p>
+          <ul>
+            <li>A testimonial carousel, team profile popovers and an off-canvas menu.</li>
+            <li>A query form with built-in validation, a live character counter, an urgency slider and a confirmation modal.</li>
+          </ul>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Bootstrap</span></div>
+          <div class="actions">
+            <a class="button primary" href="/demos/cybervault/html_files/">Try live demo →</a>
+            <a class="button secondary" href="https://github.com/Luis-is-coder/CyberVault-Security-Landing-Page" target="_blank" rel="noopener">Source code ↗</a>
+          </div>
+        </div>
+      </article>
     </div>
+  </section>
+
+  <section class="wrap">
+    <p class="label"><span>02</span>How the demos work</p>
+    <p class="note">The original projects need a Node.js server and a PostgreSQL or MySQL database. For this site, each demo loads the project's own HTML, CSS and JavaScript from its GitHub repo. A small in-browser server stands in for the backend and uses the same routes, rules and sample data. Anything you change is saved in your browser only. Use <b>Reset</b> in the demo bar to start over, and <b>Code ↗</b> to read the real source.</p>
   </section>
 </main>
 
 <footer class="wrap">
   <div class="footer-socials">
-    <a class="button secondary" href="index.html">Back to home</a>
+    <a class="sbtn" href="mailto:pyaephyomaung.luis@gmail.com" aria-label="Email" title="pyaephyomaung.luis@gmail.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+    </a>
+    <a class="sbtn" href="https://wa.me/6590168439" target="_blank" rel="noopener" aria-label="WhatsApp" title="Chat on WhatsApp">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 1.67c2.2 0 4.27.86 5.83 2.42a8.2 8.2 0 0 1 2.42 5.82c0 4.54-3.7 8.24-8.25 8.24a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24Zm-3.2 4.43c-.15 0-.4.06-.6.28-.21.23-.8.78-.8 1.9 0 1.12.82 2.21.93 2.36.11.15 1.6 2.45 3.9 3.43.55.24.97.38 1.3.49.55.17 1.04.15 1.44.09.44-.07 1.35-.55 1.54-1.08.19-.53.19-.99.13-1.08-.06-.09-.21-.15-.44-.26-.23-.12-1.35-.67-1.56-.74-.21-.08-.36-.12-.51.11-.15.23-.59.74-.72.89-.13.15-.27.17-.5.06-.23-.12-.96-.36-1.83-1.13-.68-.6-1.13-1.35-1.27-1.58-.13-.23-.01-.35.1-.47.1-.1.23-.27.34-.4.12-.14.15-.23.23-.38.08-.15.04-.29-.02-.4-.06-.12-.5-1.25-.7-1.7-.18-.45-.37-.39-.5-.4-.13-.01-.28-.01-.43-.01Z"/></svg>
+    </a>
+    <a class="sbtn" href="https://t.me/pyaephyo" target="_blank" rel="noopener" aria-label="Telegram" title="t.me/pyaephyo">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.94 4.6 18.6 20.3c-.25 1.1-.9 1.38-1.83.86l-5.06-3.73-2.44 2.35c-.27.27-.5.5-1.02.5l.36-5.16 9.4-8.5c.41-.36-.09-.56-.63-.2L5.76 13.1l-5-1.56c-1.08-.34-1.1-1.09.23-1.61L20.55 3.2c.9-.34 1.69.2 1.39 1.4Z"/></svg>
+    </a>
+    <a class="sbtn" href="https://instagram.com/thisispyaephyomaung" target="_blank" rel="noopener" aria-label="Instagram" title="@thisispyaephyomaung">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a class="sbtn" href="https://github.com/Luis-is-coder" target="_blank" rel="noopener" aria-label="GitHub" title="github.com/Luis-is-coder">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+    </a>
+    <a class="sbtn" href="https://www.linkedin.com/in/pyaephyo-dev" target="_blank" rel="noopener" aria-label="LinkedIn" title="linkedin.com/in/pyaephyo-dev">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM3.2 8.5h3.5V21H3.2V8.5Zm5.7 0h3.36v1.7h.05c.47-.85 1.6-1.75 3.3-1.75 3.53 0 4.18 2.2 4.18 5.07V21h-3.5v-5.7c0-1.36-.03-3.1-1.9-3.1-1.9 0-2.19 1.48-2.19 3v5.8H8.9V8.5Z"/></svg>
+    </a>
   </div>
   <div class="footer-meta">
     <span>Pyae Phyo Maung</span>

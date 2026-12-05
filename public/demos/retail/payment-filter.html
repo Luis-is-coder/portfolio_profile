@@ -1,0 +1,63 @@
+<!-- Name : Pyae Phyo Maung -->
+<!-- Class: DIT/1B/03 -->
+<!-- Admin No: 2535128 -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<base href="/demos/retail/">
+<!-- Live demo for the portfolio: tools/build-demos.mjs -->
+<script src="/demos/_shared/demo-kit.js" data-demo="retail" data-title="Retail Transaction System" data-repo="https://github.com/Luis-is-coder/Retail_Transaction_System"></script>
+<script src="/demos/_mocks/retail.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Method Filter</title>
+    <link rel="stylesheet" href="CSS/styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Payment Method Filter</h1>
+            <p>Select a payment method to view top 5 transactions by total amount</p>
+        </header>
+
+        <nav class="navbar">
+            <a href="index.html">Home</a>
+            <a href="retail-data.html">Retail Data</a>
+        </nav>
+
+        <main>
+            <div id="loading">Loading payment methods...</div>
+            <div id="error"></div>
+
+            <div id="payment-methods">
+                <h2>Select Payment Method:</h2>
+                <div id="methods-container"></div>
+            </div>
+
+            <div id="view-toggle" style="display: none; text-align: center; margin: 20px 0;">
+                <button id="cardViewBtn" class="btn" style="margin: 5px;">Card View</button>
+                <button id="tableViewBtn" class="btn" style="margin: 5px; background-color: #777;">Table View</button>
+            </div>
+
+            <div id="results-container"></div>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Retail Transaction System - Pyae Phyo Maung (2535128)</p>
+        </footer>
+    </div>
+
+    <!-- Import web components -->
+    <script src="components/transaction-card.js"></script>
+    <script src="components/payment-button.js"></script>
+    <script src="components/simple-table.js"></script>
+
+    <!-- Import main script as module -->
+    <script type="module" src="scripts/payment-filter.js"></script>
+</body>
+
+</html>

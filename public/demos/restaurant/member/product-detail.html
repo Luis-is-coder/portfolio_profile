@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Live demo for the portfolio: tools/build-demos.mjs -->
+<script src="/demos/_shared/demo-kit.js" data-demo="restaurant" data-title="Restaurant Ordering System" data-repo="https://github.com/Luis-is-coder/restaurant_ordering_system"></script>
+<script src="/demos/_mocks/restaurant.js"></script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details - Member View</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/demos/restaurant/css/style.css">
+  <style>
+    .star-widget { display: inline-flex; gap: 4px; }
+    .star-widget .star {
+      font-size: 1.8rem;
+      color: #ccc;
+      cursor: pointer;
+      transition: color 0.1s;
+      -webkit-user-select: none;
+      user-select: none;
+      line-height: 1;
+    }
+    .star-widget .star.on { color: #ffc107; }
+    .responses-section { border-left: 3px solid #dee2e6; margin-top: 0.75rem; padding-left: 0.75rem; }
+    .response-item { background: #f8f9fa; border-radius: 6px; padding: 0.4rem 0.6rem; margin-bottom: 0.4rem; }
+    .responses-label { font-size: 0.7rem; letter-spacing: 0.05em; }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark member-nav sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="/demos/restaurant/member/products">&#127869; Restaurant Ordering</a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#memberNav" aria-controls="memberNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="memberNav">
+        <ul class="navbar-nav mx-auto gap-1">
+          <li class="nav-item"><a href="/demos/restaurant/member/products"    class="nav-link member-nav-link active-page">Menu</a></li>
+          <li class="nav-item"><a href="/demos/restaurant/member/my-orders"   class="nav-link member-nav-link">My Orders</a></li>
+          <li class="nav-item"><a href="/demos/restaurant/member/my-feedback" class="nav-link member-nav-link">My Reviews</a></li>
+          <li class="nav-item"><a href="/demos/restaurant/cart/retrieve/all"  class="nav-link member-nav-link">Cart</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-3">
+          <span class="member-nav-user" id="nav-welcome">Welcome, Member</span>
+          <a href="/demos/restaurant/logout" class="btn btn-danger btn-sm px-3 fw-semibold">Logout</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container mt-4">
+
+    <div class="mb-3">
+      <a href="/demos/restaurant/member/products" class="btn btn-outline-secondary btn-sm">← Back to Products</a>
+    </div>
+
+    <div id="loading" class="text-center py-5">
+      <div class="spinner-border text-secondary" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+    </div>
+
+    <div id="error-message" class="alert alert-danger" style="display:none;"></div>
+
+    <div id="product-detail" style="display:none;">
+
+      <!-- Product Info Card -->
+      <div class="card">
+        <div class="card-body">
+          <h4 class="card-title mb-4" id="detail-name"></h4>
+          <table class="table table-striped align-middle">
+            <tbody>
+              <tr><th style="width:200px">Category</th><td id="detail-category"></td></tr>
+              <tr><th>Description</th><td id="detail-description"></td></tr>
+              <tr><th>Price</th><td id="detail-price"></td></tr>
+              <tr><th>Status</th><td id="detail-status"></td></tr>
+              <tr><th>Created At</th><td id="detail-created-at"></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Order Action Area (updated dynamically) -->
+      <div class="mt-3 mb-2 d-flex align-items-center gap-2" id="order-action-area-row">
+        <div id="order-action-area">
+          <button type="button" class="btn btn-success" onclick="openOrderModal()">Order Now</button>
+        </div>
+        <div class="d-flex flex-column align-items-center">
+          <small class="text-muted cart-stepper-caption">Add to Cart</small>
+          <div class="d-flex align-items-center gap-1">
+            <button type="button" class="btn btn-outline-secondary btn-sm cart-step-btn" id="cart-minus-btn"
+              onclick="adjustQuantity(currentProductId, -1, this)" disabled title="Decrease quantity">&minus;</button>
+            <span class="cart-icon-wrap">
+              <span class="btn btn-outline-success cart-icon-display" title="Items in cart">&#128722;</span>
+              <span class="cart-qty-badge d-none" id="cart-qty-badge">0</span>
+            </span>
+            <button type="button" class="btn btn-outline-success btn-sm cart-step-btn" id="cart-plus-btn"
+              onclick="adjustQuantity(currentProductId, 1, this)" title="Increase quantity">&plus;</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feedback Section -->
+      <div class="mt-4">
+        <!-- Review Summary Banner -->
+        <div class="review-banner rounded-3 p-4 mb-4">
+          <div class="d-flex align-items-center gap-2 mb-1">
+            <span class="fw-bold fs-4">Customer Reviews</span>
+          </div>
+          <p class="review-banner-sub mb-3">Real experiences from our valued guests</p>
+          <div class="d-flex gap-3">
+            <div class="bg-white rounded-3 p-3 text-center flex-fill">
+              <div class="fw-bold fs-2 text-warning" id="summary-count">—</div>
+              <div class="text-muted small">Total Reviews</div>
+            </div>
+            <div class="bg-white rounded-3 p-3 text-center flex-fill">
+              <div class="fw-bold fs-2 text-warning" id="summary-avg">—</div>
+              <div class="text-muted small">Average Rating</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Create Feedback Form -->
+        <div id="create-feedback-card" class="card mb-3" style="display:none;">
+          <div class="card-body">
+            <h6 class="card-title">Leave a Review</h6>
+            <div id="create-feedback-msg"></div>
+            <div class="mb-2">
+              <label class="form-label">Rating</label><br>
+              <div class="star-widget" id="new-star-widget"></div>
+              <input type="hidden" id="new-rating" value="0">
+            </div>
+            <div class="mb-2">
+              <label class="form-label" for="new-comment">Comment</label>
+              <textarea class="form-control" id="new-comment" rows="2" placeholder="Optional comment..." aria-label="Comment"></textarea>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="submitCreateFeedback()">Submit Review</button>
+          </div>
+        </div>
+
+        <!-- Feedback List -->
+        <div id="feedback-list"></div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Order Now Modal -->
+  <div class="modal fade" id="orderModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Place Order</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="order-msg"></div>
+          <div class="mb-3">
+            <label class="form-label" for="order-quantity">Quantity</label>
+            <input type="number" class="form-control" id="order-quantity" value="1" min="1" aria-label="Quantity">
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="order-address">Delivery Address</label>
+            <input type="text" class="form-control" id="order-address" placeholder="Enter delivery address" aria-label="Delivery Address">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-success" onclick="submitOrder()">Confirm Order</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Delete Modal -->
+  <div class="modal fade" id="confirmModal" tabindex="-1">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-content">
+        <div class="modal-body text-center pt-4">
+          <p class="mb-1 fw-semibold" id="confirm-message">Are you sure?</p>
+        </div>
+        <div class="modal-footer justify-content-center border-0 pt-0">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-danger btn-sm" id="confirm-ok-btn">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Feedback Modal -->
+  <div class="modal fade" id="editFeedbackModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Edit Feedback</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="edit-feedback-msg"></div>
+          <input type="hidden" id="edit-feedback-id">
+          <div class="mb-3">
+            <label class="form-label">Rating</label><br>
+            <div class="star-widget" id="edit-star-widget"></div>
+            <input type="hidden" id="edit-rating" value="0">
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="edit-comment">Comment</label>
+            <textarea class="form-control" id="edit-comment" rows="3" aria-label="Comment" placeholder="Update your comment..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary" onclick="submitEditFeedback()">Save Changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    let currentUser = null;
+    let currentProductId = null;
+    let currentProduct = null;
+    let editModal;
+    let orderModal;
+    const feedbackCache = new Map();
+    let cartItems = {}; // productId -> { cartItemId, quantity }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      editModal  = new bootstrap.Modal(document.getElementById('editFeedbackModal'));
+      orderModal = new bootstrap.Modal(document.getElementById('orderModal'));
+      initStarWidget('new-star-widget', 'new-rating');
+      initStarWidget('edit-star-widget', 'edit-rating');
+
+      const params = new URLSearchParams(window.location.search);
+      currentProductId = params.get('id');
+
+      if (!currentProductId) {
+        document.getElementById('loading').style.display = 'none';
+        showError('No product specified.');
+        return;
+      }
+
+      await Promise.all([fetchProductDetail(), fetchCurrentUser(), loadCartState()]);
+      await loadFeedback();
+    });
+
+    async function fetchCurrentUser() {
+      try {
+        const res  = await fetch('/demos/restaurant/member/me');
+        const data = await res.json();
+        if (data.success) {
+          currentUser = data.user;
+          document.getElementById('nav-welcome').textContent = `Welcome, ${currentUser.userName}`;
+        }
+      } catch (e) {
+        console.error('Error fetching current user:', e);
+      }
+    }
+
+    async function fetchProductDetail() {
+      try {
+        const res  = await fetch(`/demos/restaurant/products/${currentProductId}`);
+        const data = await res.json();
+
+        document.getElementById('loading').style.display = 'none';
+
+        if (!data.success || !data.product) {
+          showError('Product not found.');
+          return;
+        }
+
+        const p = data.product;
+        currentProduct = p;
+        document.title = `${p.name} - Member View`;
+        document.getElementById('detail-name').textContent        = p.name;
+        document.getElementById('detail-category').textContent    = p.category || '-';
+        document.getElementById('detail-description').textContent = p.description || '-';
+        document.getElementById('detail-price').textContent       = `$${parseFloat(p.price).toFixed(2)}`;
+        document.getElementById('detail-created-at').textContent  = new Date(p.created_at).toLocaleDateString();
+        document.getElementById('detail-status').innerHTML = `
+          <span class="badge ${p.is_available ? 'bg-success' : 'bg-secondary'}">
+            ${p.is_available ? 'Available' : 'Unavailable'}
+          </span>`;
+
+        const plusBtn = document.getElementById('cart-plus-btn');
+        plusBtn.disabled = !p.is_available;
+        plusBtn.title = p.is_available ? 'Increase quantity' : 'Currently unavailable';
+
+        const count = parseInt(p.review_count) || 0;
+        const avg   = parseFloat(p.avg_rating)  || 0;
+        document.getElementById('summary-count').textContent = count;
+        document.getElementById('summary-avg').textContent   = count === 0 ? '—' : avg.toFixed(1);
+
+        document.getElementById('product-detail').style.display = 'block';
+      } catch (e) {
+        console.error('Error fetching product:', e);
+        document.getElementById('loading').style.display = 'none';
+        showError('Failed to load product details.');
+      }
+    }
+
+    async function loadFeedback() {
+      try {
+        // Fetch feedback and order eligibility in parallel
+        const [feedbackRes, orderRes] = await Promise.all([
+          fetch(`/demos/restaurant/feedback/product/${currentProductId}`),
+          currentUser ? fetch(`/demos/restaurant/orders/check/${currentProductId}`) : Promise.resolve(null)
+        ]);
+
+        const feedbackData = await feedbackRes.json();
+        const orderData    = orderRes ? await orderRes.json() : { packingOrderId: null, hasCompleted: false };
+
+        if (!feedbackData.success) return;
+
+        // Recompute and update review summary banner
+        const allFeedback = feedbackData.feedback;
+        const reviewCount = allFeedback.length;
+        const avgRating   = reviewCount > 0
+          ? (allFeedback.reduce((sum, f) => sum + parseInt(f.rating), 0) / reviewCount).toFixed(1)
+          : null;
+        document.getElementById('summary-count').textContent = reviewCount;
+        document.getElementById('summary-avg').textContent   = avgRating ?? '—';
+
+        // Update order action area
+        const actionArea  = document.getElementById('order-action-area');
+        const isAvailable = currentProduct && currentProduct.is_available;
+
+        if (orderData.packingOrderId) {
+          actionArea.innerHTML = `
+            <div class="alert alert-warning d-flex justify-content-between align-items-center py-2 mb-0">
+              <span>&#9203; <strong>Your order is currently being packed.</strong></span>
+              <a href="/demos/restaurant/member/my-orders" class="btn btn-outline-secondary btn-sm">View / Cancel Orders</a>
+            </div>`;
+        } else if (orderData.hasCompleted) {
+          actionArea.innerHTML = `
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+              <span class="badge bg-success" style="font-size:0.95rem;">&#10003; Order Completed</span>
+              <a href="/demos/restaurant/member/my-orders" class="btn btn-outline-secondary btn-sm">View My Orders</a>
+              ${isAvailable
+                ? '<button type="button" class="btn btn-success btn-sm" onclick="openOrderModal()">Order Again</button>'
+                : '<span class="badge bg-secondary">Currently Unavailable</span>'}
+            </div>`;
+        } else {
+          actionArea.innerHTML = isAvailable
+            ? `<button type="button" class="btn btn-success" onclick="openOrderModal()">Order Now</button>`
+            : `<span class="badge bg-secondary fs-6">Currently Unavailable</span>`;
+        }
+
+        const feedbackList = document.getElementById('feedback-list');
+        feedbackList.innerHTML = '';
+
+        const alreadyReviewed = currentUser
+          ? feedbackData.feedback.some(f => f.member_id == currentUser.userId)
+          : false;
+
+        // Show create form only if user has a COMPLETED order AND hasn't reviewed yet
+        document.getElementById('create-feedback-card').style.display =
+          (currentUser && orderData.hasCompleted && !alreadyReviewed) ? 'block' : 'none';
+
+        if (feedbackData.feedback.length === 0) {
+          feedbackList.innerHTML = '<p class="text-muted text-center">No feedback yet. Be the first to review!</p>';
+          return;
+        }
+
+        const sorted = [...feedbackData.feedback].sort((a, b) => {
+          const aIsMe = currentUser && a.member_id == currentUser.userId;
+          const bIsMe = currentUser && b.member_id == currentUser.userId;
+          if (aIsMe && !bIsMe) return -1;
+          if (!aIsMe && bIsMe) return  1;
+          return 0;
+        });
+
+        for (const fb of sorted) {
+          feedbackList.appendChild(buildFeedbackCard(fb));
+          await loadResponses(fb.feedback_id);
+        }
+      } catch (e) {
+        console.error('Error loading feedback:', e);
+      }
+    }
+
+    function buildFeedbackCard(fb) {
+      feedbackCache.set(fb.feedback_id, fb);
+      const isAuthor = currentUser && fb.member_id == currentUser.userId;
+      const div = document.createElement('div');
+      div.className = isAuthor ? 'card mb-3 border-primary' : 'card mb-3';
+      div.id = `feedback-${fb.feedback_id}`;
+      div.innerHTML = `
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <strong>${escHtml(fb.username)}</strong>
+              ${isAuthor ? '<span class="badge bg-primary ms-1">Your Review</span>' : ''}
+              ${new Date(fb.updated_at) > new Date(fb.created_at) ? '<span class="badge bg-secondary ms-1">Edited</span>' : ''}
+              <br>
+              <span>Rating: ${renderStars(fb.rating)}</span><br>
+              <span>Comment: ${escHtml(fb.comment || '')}</span><br>
+              <small class="text-muted">Last Updated: ${formatDate(fb.updated_at)}</small>
+            </div>
+            ${isAuthor ? `
+              <div class="ms-3 flex-shrink-0">
+                <button class="btn btn-sm btn-outline-primary me-1"
+                  onclick="openEditModal(${fb.feedback_id})">
+                  Edit
+                </button>
+                <button class="btn btn-sm btn-outline-danger"
+                  onclick="deleteFeedback(${fb.feedback_id})">
+                  Delete
+                </button>
+              </div>` : ''}
+          </div>
+          <hr class="my-2">
+          <div id="responses-${fb.feedback_id}"></div>
+          ${(!isAuthor && currentUser) ? `
+            <div class="mt-2">
+              <div id="response-msg-${fb.feedback_id}"></div>
+              <div class="input-group input-group-sm">
+                <input type="text" class="form-control"
+                  id="response-input-${fb.feedback_id}"
+                  placeholder="Write a response...">
+                <button class="btn btn-outline-secondary"
+                  onclick="submitResponse(${fb.feedback_id})">Reply</button>
+              </div>
+            </div>` : ''}
+        </div>`;
+      return div;
+    }
+
+    async function loadResponses(feedbackId) {
+      try {
+        const res  = await fetch(`/demos/restaurant/feedback/${feedbackId}/responses`);
+        const data = await res.json();
+        const container = document.getElementById(`responses-${feedbackId}`);
+        if (!container) return;
+
+        const responseItems = !data.success || data.responses.length === 0
+          ? '<small class="text-muted">No responses yet.</small>'
+          : data.responses.map(r => {
+              const isOwner = currentUser && r.member_id == currentUser.userId;
+              return `
+                <div class="response-item d-flex justify-content-between align-items-start"
+                  id="response-${r.response_id}">
+                  <small>
+                    <strong>${escHtml(r.username)}:</strong> ${escHtml(r.response_text)}<br>
+                    <span class="text-muted">${formatDate(r.created_at)}</span>
+                  </small>
+                  ${isOwner ? `
+                    <button class="btn btn-sm btn-link text-danger p-0 ms-2"
+                      onclick="deleteResponse(${r.response_id}, ${feedbackId})">Delete</button>` : ''}
+                </div>`;
+            }).join('');
+
+        container.innerHTML = `
+          <div class="responses-section">
+            <small class="text-uppercase text-muted fw-semibold responses-label">Responses</small>
+            <div class="mt-1">${responseItems}</div>
+          </div>`;
+      } catch (e) {
+        console.error('Error loading responses:', e);
+      }
+    }
+
+    async function submitCreateFeedback() {
+      const rating  = document.getElementById('new-rating').value;
+      const comment = document.getElementById('new-comment').value;
+      const msgEl   = document.getElementById('create-feedback-msg');
+
+      try {
+        const res  = await fetch('/demos/restaurant/feedback', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ product_id: currentProductId, rating, comment })
+        });
+        const data = await res.json();
+
+        if (data.success) {
+          document.getElementById('new-comment').value = '';
+          msgEl.innerHTML = '';
+          await loadFeedback();
+        } else {
+          msgEl.innerHTML = `<div class="alert alert-danger py-1 mb-2">${escHtml(data.message)}</div>`;
+        }
+      } catch (e) {
+        msgEl.innerHTML = `<div class="alert alert-danger py-1 mb-2">Failed to submit feedback.</div>`;
+      }
+    }
+
+    function openEditModal(feedbackId) {
+      const fb = feedbackCache.get(feedbackId);
+      if (!fb) return;
+      document.getElementById('edit-feedback-id').value = feedbackId;
+      document.getElementById('edit-comment').value     = fb.comment || '';
+      document.getElementById('edit-feedback-msg').innerHTML = '';
+      setStarWidget('edit-star-widget', 'edit-rating', fb.rating);
+      editModal.show();
+    }
+
+    async function submitEditFeedback() {
+      const feedbackId = document.getElementById('edit-feedback-id').value;
+      const rating     = document.getElementById('edit-rating').value;
+      const comment    = document.getElementById('edit-comment').value;
+      const msgEl      = document.getElementById('edit-feedback-msg');
+
+      try {
+        const res  = await fetch(`/demos/restaurant/feedback/${feedbackId}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ rating, comment })
+        });
+        const data = await res.json();
+
+        if (data.success) {
+          editModal.hide();
+          await loadFeedback();
+        } else {
+          msgEl.innerHTML = `<div class="alert alert-danger py-1">${escHtml(data.message)}</div>`;
+        }
+      } catch (e) {
+        msgEl.innerHTML = `<div class="alert alert-danger py-1">Failed to update feedback.</div>`;
+      }
+    }
+
+    let _pendingConfirm = null;
+
+    function showConfirmModal(message, onConfirm) {
+      const isConfirm = typeof onConfirm === 'function';
+      document.getElementById('confirm-message').textContent = message;
+      const okBtn     = document.getElementById('confirm-ok-btn');
+      const cancelBtn = document.querySelector('#confirmModal .btn-secondary');
+      okBtn.textContent      = isConfirm ? 'Delete' : 'OK';
+      cancelBtn.style.display = isConfirm ? '' : 'none';
+      _pendingConfirm = onConfirm;
+      const modal = new bootstrap.Modal(document.getElementById('confirmModal'));
+      okBtn.onclick = () => {
+        modal.hide();
+        if (_pendingConfirm) _pendingConfirm();
+        _pendingConfirm = null;
+      };
+      modal.show();
+    }
+
+    async function deleteFeedback(feedbackId) {
+      showConfirmModal('Delete this feedback? All responses will also be removed.', async () => {
+        try {
+          const res  = await fetch(`/demos/restaurant/feedback/${feedbackId}`, { method: 'DELETE' });
+          const data = await res.json();
+          if (data.success) {
+            await loadFeedback();
+          } else {
+            showConfirmModal(data.message, null);
+          }
+        } catch (e) {
+          showConfirmModal('Failed to delete feedback.', null);
+        }
+      });
+    }
+
+    async function submitResponse(feedbackId) {
+      const input = document.getElementById(`response-input-${feedbackId}`);
+      const msgEl = document.getElementById(`response-msg-${feedbackId}`);
+      const text  = input.value.trim();
+      if (!text) return;
+
+      try {
+        const res  = await fetch(`/demos/restaurant/feedback/${feedbackId}/responses`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ responseText: text })
+        });
+        const data = await res.json();
+
+        if (data.success) {
+          input.value = '';
+          msgEl.innerHTML = '';
+          await loadResponses(feedbackId);
+        } else {
+          msgEl.innerHTML = `<div class="alert alert-danger py-1 mt-1">${escHtml(data.message)}</div>`;
+        }
+      } catch (e) {
+        msgEl.innerHTML = `<div class="alert alert-danger py-1 mt-1">Failed to submit response.</div>`;
+      }
+    }
+
+    async function deleteResponse(responseId, feedbackId) {
+      showConfirmModal('Delete this response?', async () => {
+        try {
+          const res  = await fetch(`/demos/restaurant/feedback/responses/${responseId}`, { method: 'DELETE' });
+          const data = await res.json();
+          if (data.success) {
+            await loadResponses(feedbackId);
+          } else {
+            showConfirmModal(data.message, null);
+          }
+        } catch (e) {
+          showConfirmModal('Failed to delete response.', null);
+        }
+      });
+    }
+
+    function openOrderModal() {
+      document.getElementById('order-quantity').value = 1;
+      document.getElementById('order-address').value  = '';
+      document.getElementById('order-msg').innerHTML  = '';
+      orderModal.show();
+    }
+
+    async function submitOrder() {
+      const quantity = document.getElementById('order-quantity').value;
+      const address  = document.getElementById('order-address').value.trim();
+      const msgEl    = document.getElementById('order-msg');
+
+      if (!address) {
+        msgEl.innerHTML = '<div class="alert alert-danger py-1">Please enter a delivery address.</div>';
+        return;
+      }
+
+      try {
+        const res  = await fetch('/demos/restaurant/orders', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            product_id:       currentProductId,
+            quantity:         quantity,
+            delivery_address: address
+          })
+        });
+        const data = await res.json();
+
+        if (data.success) {
+          orderModal.hide();
+          await loadFeedback();
+        } else {
+          msgEl.innerHTML = `<div class="alert alert-danger py-1">${escHtml(data.message)}</div>`;
+        }
+      } catch (e) {
+        console.error('Order error:', e);
+        msgEl.innerHTML = '<div class="alert alert-danger py-1">Failed to place order. Please try again.</div>';
+      }
+    }
+
+    function initStarWidget(widgetId, inputId) {
+      const widget = document.getElementById(widgetId);
+      widget.innerHTML = '';
+      for (let i = 1; i <= 5; i++) {
+        const star = document.createElement('span');
+        star.className = 'star';
+        star.textContent = '★';
+        star.dataset.value = i;
+        star.addEventListener('click', () => {
+          const current = parseInt(document.getElementById(inputId).value) || 0;
+          setStarWidget(widgetId, inputId, current === i ? i - 1 : i);
+        });
+        widget.appendChild(star);
+      }
+    }
+
+    function setStarWidget(widgetId, inputId, value) {
+      document.getElementById(inputId).value = value;
+      highlightStars(document.getElementById(widgetId), value);
+    }
+
+    function highlightStars(widget, value) {
+      widget.querySelectorAll('.star').forEach(s => {
+        s.classList.toggle('on', parseInt(s.dataset.value) <= value);
+      });
+    }
+
+    function renderStars(rating) {
+      return '★'.repeat(rating) + '☆'.repeat(5 - rating);
+    }
+
+    function formatDate(dateStr) {
+      if (!dateStr) return '';
+      return new Date(dateStr).toLocaleString('en-SG');
+    }
+
+    function escHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showError(msg) {
+      const el = document.getElementById('error-message');
+      el.textContent = msg;
+      el.style.display = 'block';
+    }
+
+    async function loadCartState() {
+      try {
+        const res  = await fetch('/demos/restaurant/cart/items');
+        const data = await res.json();
+        cartItems = {};
+        if (data.success) {
+          data.items.forEach(item => {
+            cartItems[item.productId] = { cartItemId: item.cartItemId, quantity: item.quantity };
+          });
+        }
+        updateCartUI(currentProductId);
+      } catch (e) {
+        console.error('Error loading cart state:', e);
+      }
+    }
+
+    // Shared handler for the +/- stepper buttons (the cart icon is a passive display
+    // only, same as on the menu page). Once an item exists in the cart, both + and -
+    // go through the update endpoint (PUT), adjusting quantity by `delta`. POST is
+    // only used to create the very first unit, and DELETE is used when a decrement
+    // would take quantity to zero.
+    async function adjustQuantity(productId, delta, btn) {
+      btn.disabled = true;
+
+      const existing   = cartItems[productId];
+      const currentQty = existing ? existing.quantity : 0;
+      const newQty     = currentQty + delta;
+
+      try {
+        let res;
+        if (newQty <= 0) {
+          if (!existing) {
+            btn.disabled = false;
+            return;
+          }
+          res = await fetch(`/demos/restaurant/cart/items/${existing.cartItemId}`, { method: 'DELETE' });
+        } else if (existing) {
+          res = await fetch(`/demos/restaurant/cart/items/${existing.cartItemId}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ quantity: newQty })
+          });
+        } else {
+          res = await fetch('/demos/restaurant/cart/items', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ product_id: productId, quantity: newQty })
+          });
+        }
+        const data = await res.json();
+
+        if (!data.success) {
+          alert(data.message || 'Failed to update cart.');
+          btn.disabled = false;
+          return;
+        }
+
+        if (newQty <= 0) {
+          delete cartItems[productId];
+        } else {
+          cartItems[productId] = { cartItemId: data.item.cartItemId, quantity: data.item.quantity };
+        }
+        updateCartUI(productId);
+      } catch (err) {
+        alert('Failed to update cart.');
+      }
+      btn.disabled = false;
+    }
+
+    function updateCartUI(productId) {
+      const entry = cartItems[productId];
+      const qty   = entry ? entry.quantity : 0;
+
+      const badge = document.getElementById('cart-qty-badge');
+      if (badge) {
+        badge.textContent = qty;
+        badge.classList.toggle('d-none', qty <= 0);
+      }
+
+      const minusBtn = document.getElementById('cart-minus-btn');
+      if (minusBtn) {
+        minusBtn.disabled = qty <= 0;
+      }
+    }
+  </script>
+
+</body>
+</html>
